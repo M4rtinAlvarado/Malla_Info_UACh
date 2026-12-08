@@ -1,13 +1,27 @@
 'use client';
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import MallaGrid from "../components/MallaGrid";
+import {
+  type Asignatura,
+  type Malla,
+  cargarProgreso,
+  getDependientes,
+  guardarProgreso,
+  normalizarProgreso,
+  todasLasAsignaturas,
+} from "../lib/malla";
+
+// Clave de localStorage. Cuando haya varios planes, usar una clave por plan.
+const CLAVE_PROGRESO = "malla-info-uach:progreso:plan-anterior";
 
 export default function MallaPageClient() {
-  const [malla, setMalla] = useState<any | null>(null);
+  const [malla, setMalla] = useState<Malla | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [aprobadas, setAprobadas] = useState<string[]>([]);
   const [enCurso, setEnCurso] = useState<string[]>([]);
+  // Evita sobrescribir lo guardado con el estado vacío inicial antes de leerlo.
+  const [progresoCargado, setProgresoCargado] = useState(false);
 
   useEffect(() => {
     fetch("/data/malla.json")
@@ -15,8 +29,15 @@ export default function MallaPageClient() {
         if (!res.ok) throw new Error("No se pudo cargar la malla curricular");
         return res.json();
       })
-      .then((data) => {
+      .then((data: Malla) => {
         setMalla(data);
+        const guardado = cargarProgreso(CLAVE_PROGRESO);
+        if (guardado) {
+          const progreso = normalizarProgreso(data, guardado);
+          setAprobadas(progreso.aprobadas);
+          setEnCurso(progreso.enCurso);
+        }
+        setProgresoCargado(true);
         setLoading(false);
       })
       .catch((err) => {
@@ -25,83 +46,58 @@ export default function MallaPageClient() {
       });
   }, []);
 
-  // Función recursiva para obtener todas las asignaturas que dependen de una dada
-  const getDependientes = (codigo: string, mallaData: any, yaMarcadas = new Set<string>()) => {
-    let dependientes: string[] = [];
-    for (const año of mallaData.años) {
-      for (const sem of año.semestres) {
-        for (const asig of sem.asignaturas) {
-          if (asig.prerrequisitos.includes(codigo) && !yaMarcadas.has(asig.codigo)) {
-            dependientes.push(asig.codigo);
-            yaMarcadas.add(asig.codigo);
-            dependientes = dependientes.concat(getDependientes(asig.codigo, mallaData, yaMarcadas));
-          }
-        }
-      }
+  useEffect(() => {
+    if (!progresoCargado) return;
+    guardarProgreso(CLAVE_PROGRESO, { aprobadas, enCurso });
+  }, [aprobadas, enCurso, progresoCargado]);
+
+  // Quita de aprobadas y de en curso los códigos dados y todo lo que dependa de ellos.
+  const desmarcarEnCascada = (codigos: string[]) => {
+    if (!malla) return;
+    const quitar = new Set<string>();
+    for (const codigo of codigos) {
+      quitar.add(codigo);
+      getDependientes(codigo, malla).forEach((dep) => quitar.add(dep));
     }
-    return dependientes;
+    setAprobadas(aprobadas.filter((c) => !quitar.has(c)));
+    setEnCurso(enCurso.filter((c) => !quitar.has(c)));
   };
 
-  // Al hacer click en una asignatura, la marco como aprobada si sus prerrequisitos están aprobados
-  const handleAsignaturaClick = (asig: any) => {
+  // Una asignatura está desbloqueada si todos sus prerrequisitos están aprobados
+  const isDesbloqueada = (asig: Asignatura) =>
+    asig.prerrequisitos.every((pr) => aprobadas.includes(pr));
+
+  // Click: aprobar, desaprobar (en cascada) o quitar de "en curso"
+  const handleAsignaturaClick = (asig: Asignatura) => {
     if (aprobadas.includes(asig.codigo)) {
-      // Si la desmarco, también desmarco todas las que dependan de ella
-      if (malla) {
-        const dependientes = getDependientes(asig.codigo, malla);
-        setAprobadas(aprobadas.filter((c) => c !== asig.codigo && !dependientes.includes(c)));
-      }
-      // También la quitamos de enCurso si estuviera por error
-      setEnCurso(enCurso.filter((c) => c !== asig.codigo));
+      desmarcarEnCascada([asig.codigo]);
       return;
     }
     if (enCurso.includes(asig.codigo)) {
       setEnCurso(enCurso.filter((c) => c !== asig.codigo));
       return;
     }
-    // Solo la apruebo si todos sus prerrequisitos están aprobados
-    const puedeAprobar = asig.prerrequisitos.every((pr: string) => aprobadas.includes(pr));
-    if (puedeAprobar) {
+    if (isDesbloqueada(asig)) {
       setAprobadas([...aprobadas, asig.codigo]);
     }
   };
 
-  // Función para saber si una asignatura está desbloqueada (todos sus prerrequisitos aprobados)
-  const isDesbloqueada = (asig: any) => {
-    return asig.prerrequisitos.length === 0 || asig.prerrequisitos.every((pr: string) => aprobadas.includes(pr));
-  };
-
-  // Nueva función: aprobar o desaprobar todas las asignaturas de un semestre
-  const handleTacharSemestre = (asignaturas: any[]) => {
-    // Solo se pueden aprobar las desbloqueadas
-    const desbloqueadas = asignaturas.filter(isDesbloqueada);
-    const codigosDesbloqueados = desbloqueadas.map((a) => a.codigo);
-    const todasAprobadas = codigosDesbloqueados.every((codigo) => aprobadas.includes(codigo));
+  // Botón del semestre: aprueba todas las desbloqueadas o, si ya lo estaban, las desmarca
+  const handleTacharSemestre = (asignaturas: Asignatura[]) => {
+    const codigos = asignaturas.filter(isDesbloqueada).map((a) => a.codigo);
+    const todasAprobadas = codigos.every((codigo) => aprobadas.includes(codigo));
     if (todasAprobadas) {
-      // Si ya estaban todas aprobadas, las desmarco (y sus dependientes)
-      if (malla) {
-        let codigosADesmarcar = new Set<string>();
-        for (const codigo of codigosDesbloqueados) {
-          const dependientes = getDependientes(codigo, malla);
-          codigosADesmarcar.add(codigo);
-          dependientes.forEach((dep) => codigosADesmarcar.add(dep));
-        }
-        setAprobadas(aprobadas.filter((c) => !codigosADesmarcar.has(c)));
-      }
+      desmarcarEnCascada(codigos);
     } else {
-      // Apruebo todas las desbloqueadas
-      setAprobadas([
-        ...aprobadas,
-        ...codigosDesbloqueados.filter((codigo) => !aprobadas.includes(codigo))
-      ]);
+      setAprobadas([...aprobadas, ...codigos.filter((codigo) => !aprobadas.includes(codigo))]);
+      // Lo que se aprueba deja de estar "en curso"
+      setEnCurso(enCurso.filter((c) => !codigos.includes(c)));
     }
   };
 
-  // Manejar click derecho para marcar/desmarcar como "en curso"
-  const handleAsignaturaCursoClick = (asig: any) => {
-    if (aprobadas.includes(asig.codigo)) {
-      // No permitir marcar como en curso si ya está aprobada
-      return;
-    }
+  // Click derecho / pulsación larga: marcar o desmarcar "en curso"
+  const handleAsignaturaCursoClick = (asig: Asignatura) => {
+    if (aprobadas.includes(asig.codigo)) return;
     if (enCurso.includes(asig.codigo)) {
       setEnCurso(enCurso.filter((c) => c !== asig.codigo));
     } else {
@@ -109,12 +105,15 @@ export default function MallaPageClient() {
     }
   };
 
-  // Calcular créditos de asignaturas en curso
-  const creditosEnCurso = malla
-    ? malla.años.flatMap((a: any) => a.semestres.flatMap((s: any) => s.asignaturas))
-        .filter((asig: any) => enCurso.includes(asig.codigo))
-        .reduce((acc: number, asig: any) => acc + (asig.creditos || 0), 0)
-    : 0;
+  const creditosEnCurso = useMemo(
+    () =>
+      malla
+        ? todasLasAsignaturas(malla)
+            .filter((asig) => enCurso.includes(asig.codigo))
+            .reduce((acc, asig) => acc + (asig.creditos || 0), 0)
+        : 0,
+    [malla, enCurso]
+  );
 
   if (loading) return <div>Cargando malla curricular...</div>;
   if (error) return <div style={{ color: "red" }}>Error: {error}</div>;
@@ -134,4 +133,4 @@ export default function MallaPageClient() {
       />
     </div>
   );
-} 
+}

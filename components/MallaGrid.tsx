@@ -1,24 +1,5 @@
 import React, { useState } from "react";
-
-interface Asignatura {
-  codigo: string;
-  nombre: string;
-  creditos: number;
-  prerrequisitos: string[];
-  descripcion: string;
-  area: string;
-}
-
-interface Semestre {
-  semestre: number;
-  asignaturas: Asignatura[];
-  semestreContinuo?: number;
-}
-
-interface Malla {
-  carrera: string;
-  años: { semestres: Semestre[] }[];
-}
+import type { Asignatura, Malla, Semestre } from "../lib/malla";
 
 interface Props {
   malla: Malla;
@@ -48,7 +29,7 @@ const verdeScale = [
 
 const textColorForBg = (idx: number) => (idx < 6 ? "#205c36" : "#fff");
 
-const MallaGrid: React.FC<Props> = ({ malla, onAsignaturaClick, aprobadas = [], isDesbloqueada, onTacharSemestre, enCurso, onAsignaturaCursoClick, creditosEnCurso }) => {
+const MallaGrid: React.FC<Props> = ({ malla, onAsignaturaClick, aprobadas = [], isDesbloqueada, onTacharSemestre, enCurso, onAsignaturaCursoClick, creditosEnCurso = 0 }) => {
   // Unificar todos los semestres en un solo array plano y numerarlos de forma continua
   const semestres: Semestre[] = malla.años.flatMap((a) => a.semestres);
   // Ordenar por año y semestre original
