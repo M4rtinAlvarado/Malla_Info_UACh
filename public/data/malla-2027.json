@@ -1,0 +1,178 @@
+{
+  "carrera": "Ingeniería Civil en Informática UACh",
+  "plan": {
+    "id": "admision-2027",
+    "nombre": "Plan Admisión 2027",
+    "estado": "borrador",
+    "duracionSemestres": 10,
+    "creditosTitulo": 300,
+    "hitos": [
+      { "tipo": "bachillerato", "nombre": "Bachiller en Ciencias de la Ingeniería", "alFinalDelSemestre": 4, "creditos": 120 },
+      { "tipo": "licenciatura", "nombre": "Licenciado/a en Ciencias de la Ingeniería", "alFinalDelSemestre": 8, "creditos": 240 },
+      { "tipo": "titulo", "nombre": "Ingeniero/a Civil en Informática", "alFinalDelSemestre": 10, "creditos": 300 }
+    ],
+    "areas": {
+      "especialidad": { "nombre": "Área de Formación de la Especialidad", "color": "#00a0dc" },
+      "general": { "nombre": "Área de Formación General", "color": "#ef4130" },
+      "vinculante": { "nombre": "Área de Formación Vinculante", "color": "#f7941d" },
+      "optativa": { "nombre": "Área de Formación Optativa", "color": "#5bb947" }
+    },
+    "verificado": {
+      "codigosYNombres": true,
+      "semestres": true,
+      "areas": true,
+      "creditos": false,
+      "prerrequisitos": false
+    },
+    "fuentes": [
+      "https://www.uach.cl/dw/admision/plandeestudio.php?car=1708 (códigos, nombres, semestres e hitos; vigente al 08/12/2026)",
+      "https://ingenieria.uach.cl/wp-content/uploads/2026/08/Malla-Ingenieria-Civil-en-Informatica-Admision-2027.pdf (áreas por color y modalidades de titulación)"
+    ],
+    "notas": [
+      "Ninguna fuente pública trae créditos por asignatura ni prerrequisitos: van en null / [] hasta confirmarlos con la Escuela de Informática o los programas de asignatura.",
+      "Se esperan 30 SCT por semestre (300 SCT / 10 semestres), pero no está confirmado ramo a ramo.",
+      "BAIN071 aparece en la fuente oficial como 'Ondas y Electromagnetismo'; en el plan anterior ese código era 'Comunicación Idioma Español'. Verificar."
+    ]
+  },
+  "años": [
+    {
+      "año": 1,
+      "semestres": [
+        {
+          "semestre": 1,
+          "asignaturas": [
+            { "codigo": "INFO018", "nombre": "Introducción a la Programación", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "BAIN069", "nombre": "Química para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN016", "nombre": "Álgebra para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN055", "nombre": "Taller de Competencias Comunicativas para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "DYRE070", "nombre": "Educación Física y Salud", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "INFO028", "nombre": "Taller de Ingeniería: Introducción a la Profesión", "creditos": null, "prerrequisitos": [], "area": "vinculante" }
+          ]
+        },
+        {
+          "semestre": 2,
+          "asignaturas": [
+            { "codigo": "INFO081", "nombre": "Programación", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO087", "nombre": "Arquitecturas de Computadores", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "BAIN073", "nombre": "Álgebra Lineal para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN035", "nombre": "Geometría para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN027", "nombre": "Inglés Elemental para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "INFO084", "nombre": "Taller de Ingeniería: Programación Aplicada", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "ELECT12", "nombre": "Optativo de Formación General", "creditos": null, "prerrequisitos": [], "area": "optativa" }
+          ]
+        }
+      ]
+    },
+    {
+      "año": 2,
+      "semestres": [
+        {
+          "semestre": 3,
+          "asignaturas": [
+            { "codigo": "INFO085", "nombre": "Estructuras de Datos y Algoritmos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO094", "nombre": "Programación Orientada a Objetos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO107", "nombre": "Bases de Datos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "BAIN048", "nombre": "Física General", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN037", "nombre": "Cálculo I para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN091", "nombre": "Estadística y Probabilidades para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" }
+          ]
+        },
+        {
+          "semestre": 4,
+          "asignaturas": [
+            { "codigo": "INFO129", "nombre": "Estructuras Discretas", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO135", "nombre": "Sistemas Operativos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO149", "nombre": "Gestión Organizacional", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "BAIN071", "nombre": "Ondas y Electromagnetismo", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "BAIN045", "nombre": "Cálculo II para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "INFO155", "nombre": "Taller de Ingeniería: Cierre de Ciclo", "creditos": null, "prerrequisitos": [], "area": "vinculante" }
+          ]
+        }
+      ]
+    },
+    {
+      "año": 3,
+      "semestres": [
+        {
+          "semestre": 5,
+          "asignaturas": [
+            { "codigo": "INFO164", "nombre": "Teoría de Autómatas", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO177", "nombre": "Ciencia de Datos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO178", "nombre": "Ingeniería de Software", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO183", "nombre": "Diseño de Interacción", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO191", "nombre": "Comunicación y Redes", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "BAIN081", "nombre": "Ecuaciones Diferenciales para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" }
+          ]
+        },
+        {
+          "semestre": 6,
+          "asignaturas": [
+            { "codigo": "INFO199", "nombre": "Inteligencia Artificial Aplicada", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO196", "nombre": "Arquitectura de Redes y Sistemas Distribuidos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO192", "nombre": "Diseño y Análisis de Algoritmos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO194", "nombre": "Sistemas de Información", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "BAIN087", "nombre": "Métodos Numéricos para Ingeniería", "creditos": null, "prerrequisitos": [], "area": "general" },
+            { "codigo": "INFO197", "nombre": "Taller de Construcción de Software", "creditos": null, "prerrequisitos": [], "area": "vinculante" }
+          ]
+        }
+      ]
+    },
+    {
+      "año": 4,
+      "semestres": [
+        {
+          "semestre": 7,
+          "asignaturas": [
+            { "codigo": "INFO203", "nombre": "Programación Funcional", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO205", "nombre": "Investigación Operativa", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO213", "nombre": "Diseño de Software", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO222", "nombre": "Taller de Integración de TIC", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO215", "nombre": "Evaluación y Gestión de Proyectos", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "INFO224", "nombre": "Práctica Inicial", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "ELECT100", "nombre": "Optativo de Especialización I", "creditos": null, "prerrequisitos": [], "area": "optativa" },
+            { "codigo": "ELECT101", "nombre": "Optativo de Especialización II", "creditos": null, "prerrequisitos": [], "area": "optativa" }
+          ]
+        },
+        {
+          "semestre": 8,
+          "asignaturas": [
+            { "codigo": "INFO232", "nombre": "Procesamiento del Lenguaje Natural e IA Generativa", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO235", "nombre": "Sistemas de Gestión", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO249", "nombre": "Taller de Ingeniería de Software", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO262", "nombre": "Ciberseguridad Aplicada", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO280", "nombre": "Seminario de Ética Profesional", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "INFO256", "nombre": "Realidad Tecnológica Nacional", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "ELECT111", "nombre": "Optativo de Especialización III", "creditos": null, "prerrequisitos": [], "area": "optativa" },
+            { "codigo": "ELECT118", "nombre": "Optativo de Especialización IV", "creditos": null, "prerrequisitos": [], "area": "optativa" }
+          ]
+        }
+      ]
+    },
+    {
+      "año": 5,
+      "semestres": [
+        {
+          "semestre": 9,
+          "asignaturas": [
+            { "codigo": "INFO269", "nombre": "Computación de Alto Rendimiento", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO271", "nombre": "Tecnologías de Información para la Gestión Organizacional", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO284", "nombre": "Taller de Redes y Sistemas Distribuidos", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO267", "nombre": "Modelos y Métodos de Ingeniería de Software", "creditos": null, "prerrequisitos": [], "area": "especialidad" },
+            { "codigo": "INFO291", "nombre": "Taller de Título", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "ELECT112", "nombre": "Optativo de Profundización I", "creditos": null, "prerrequisitos": [], "area": "optativa" },
+            { "codigo": "ELECT116", "nombre": "Optativo de Profundización II", "creditos": null, "prerrequisitos": [], "area": "optativa" }
+          ]
+        },
+        {
+          "semestre": 10,
+          "asignaturas": [
+            { "codigo": "INFO298", "nombre": "Proyecto de Título", "creditos": null, "prerrequisitos": [], "area": "especialidad", "modalidades": ["Memoria", "Artículo de investigación"] },
+            { "codigo": "INFO296", "nombre": "Práctica Profesional", "creditos": null, "prerrequisitos": [], "area": "vinculante" },
+            { "codigo": "ELECT126", "nombre": "Optativo de Profundización III", "creditos": null, "prerrequisitos": [], "area": "optativa" },
+            { "codigo": "ELECT145", "nombre": "Optativo de Profundización IV", "creditos": null, "prerrequisitos": [], "area": "optativa" }
+          ]
+        }
+      ]
+    }
+  ]
+}
