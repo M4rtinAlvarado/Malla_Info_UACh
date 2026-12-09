@@ -4,17 +4,18 @@ Contexto del proyecto para retomarlo, tanto una persona como un agente de IA.
 
 ## Qué es
 
-Una página web donde estudiantes de Ingeniería Civil en Informática (Universidad Austral de Chile) marcan las asignaturas de la malla curricular como **aprobadas** o **en curso**. La página bloquea y desbloquea ramos según los prerrequisitos.
+Una página web donde estudiantes de Ingeniería Civil en Informática (Universidad Austral de Chile) marcan las asignaturas de la malla curricular como **aprobadas** o **en curso**, eligen sus **optativos** y ven cuánto les falta para cada grado. La página bloquea y desbloquea ramos según los prerrequisitos. No es oficial y lo dice en la barra superior.
 
 - Repositorio: https://github.com/M4rtinAlvarado/Malla_Info_UACh
-- Despliegue: Vercel. El repo está conectado: el bot de Vercel abrió el PR #1 por el CVE de React Server Components.
-- Estado: proyecto personal retomado en diciembre de 2026. El build volvió a pasar (estaba roto desde el commit `62460c3`, del 31-ene-2026).
+- Despliegue: Vercel, desde `main` (https://malla-info-uach.vercel.app).
+- Estado (dic-2026): rediseño "Recorrido" implementado, en azul (primero fue verde). Los optativos y las fichas son **de ejemplo** hasta tener los datos reales.
 
 ## Stack
 
 - Next.js 15.3.8 (App Router), React 19 y TypeScript con `strict: true`.
-- No hay backend, base de datos, librería de estilos ni tests.
-- Los datos están en un JSON estático (`public/data/malla.json`) que se descarga con `fetch` en el cliente.
+- CSS Modules y tokens en variables CSS. Fuentes Poppins (títulos) y Source Sans 3 (texto) con `next/font`.
+- No hay backend, base de datos, librería de UI ni tests.
+- Los datos son JSON estáticos en `public/data/`, descargados con `fetch` en el cliente.
 
 ## Comandos
 
@@ -31,29 +32,40 @@ npx tsc --noEmit  # revisar solo los tipos
 
 ```
 app/
-  layout.tsx            Layout raíz: fuentes Geist y metadata. Usa lang="en" (debería ser "es").
-  page.tsx              Marcado 'use client'; solo renderiza <MallaPageClient/>.
-  MallaPageClient.tsx   Estado y reglas: aprobadas[], enCurso[], desbloqueo, cascada y guardado en localStorage.
-  globals.css           Reset y variables del template de create-next-app.
-  page.module.css       Sobrante del template; no se usa.
+  layout.tsx            Fuentes, metadata y lang="es".
+  page.tsx              'use client'; solo renderiza <MallaPageClient/>.
+  MallaPageClient.tsx   Contenedor: carga datos, guarda el progreso y aplica las acciones
+                        (aprobar, desaprobar en cascada, en curso, semestre, elegir optativo,
+                        reiniciar, deshacer). Decide entre escritorio, tablet y móvil.
+  globals.css           Tokens de color, radios, sombras, z-index; reset; foco; reduced-motion.
 lib/
-  malla.ts              Tipos (Asignatura, Semestre, Malla, Progreso) y lógica pura:
-                        getDependientes, normalizarProgreso, cargarProgreso/guardarProgreso.
-components/
-  MallaGrid.tsx         Toda la UI (~500 líneas, estilos inline): columnas por semestre,
-                        tarjetas, modal de ayuda, contador de créditos en curso,
-                        pulsación larga en móvil.
-  AsignaturaCard.tsx    Sin uso (código muerto).
+  malla.ts              Tipos (Asignatura, Malla, Progreso, Estado) y lógica pura: estadoDe,
+                        getDependientes, normalizarProgreso, contarAvance, cargar/guardarProgreso.
+  planes.ts             PLANES (anterior y 2027): archivo, clave de progreso, hitos, alternativas.
+  optativos.ts          Catálogo de optativos y fichas: grupos, cupos por plan, elecciones,
+                        mallaConElecciones (suma los prerrequisitos de la opción elegida).
+  useMediaQuery.ts      Hook de media queries y scroll que respeta reduced-motion.
+components/malla/
+  vista.ts              Convierte malla + progreso en lo que pintan los componentes (sin React).
+  malla.module.css      Todos los estilos del mapa, la ficha, la hoja y la versión móvil.
+  BarraSuperior, TramoGeneral, Recorrido (escritorio), RecorridoVertical (móvil), Estacion,
+  Leyenda, FichaRamo, SelectorOptativo, PanelInicio, Hoja, Aviso, Iconos.
 public/data/
-  malla.json            Plan vigente hasta la admisión 2026: 11 semestres y 62 asignaturas.
-  malla-2027.json       Plan de admisión 2027 (BORRADOR): 10 semestres y 64 asignaturas.
-                        Faltan créditos y prerrequisitos.
+  malla.json            Plan anterior: 11 semestres y 62 asignaturas.
+  malla-2027.json       Plan de admisión 2027 (BORRADOR): 10 semestres y 64 asignaturas,
+                        sin créditos ni prerrequisitos.
+  optativos.json        EJEMPLO: grupos de optativos, sus opciones y qué cupo es de qué grupo.
+  fichas.json           EJEMPLO: resumen y contenidos de 8 ramos; aquí va el enlace al programa.
 docs/
   EVALUACION.md         Revisión del código, bugs y mejoras priorizadas.
   MALLA_2027.md         Comparación entre planes, equivalencias y diseño multi-plan.
+  PLAN_DISENO.md        Rediseño "Recorrido": tokens, estados, componentes, fases y estado actual.
+PRODUCT.md              Público, tono, anti-referencias y principios de diseño.
 ```
 
-## Modelo de datos (`malla.json`)
+## Modelo de datos
+
+### `malla.json` y `malla-2027.json`
 
 ```jsonc
 {
@@ -69,39 +81,69 @@ docs/
 ```
 
 - `prerrequisitos` es una lista de códigos que deben estar **todos** aprobados (relación Y). No existe la relación O.
-- Los tipos están en `lib/malla.ts`. `area` y `descripcion` son opcionales: `malla.json` no los trae.
-- `malla.json` empieza con un BOM UTF-8. `fetch().json()` lo tolera, pero otras herramientas (por ejemplo, el `json.load` de Python) fallan.
-- La suma de créditos da 344 porque cuenta las dos modalidades de titulación (`INFO298` e `INFO299`, alternativas de 14 SCT cada una). El título real es de **330 SCT**.
-- `malla-2027.json` usa el mismo esquema y agrega `plan` (metadatos, hitos, áreas con color y banderas de verificación), `area` por asignatura y `modalidades` en `INFO298`. En ese archivo `creditos` es `null`: la UI actual mostraría " créditos" sin número.
+- `malla.json` empieza con un BOM UTF-8. `fetch().json()` lo tolera, pero el `json.load` de Python falla (usar `utf-8-sig`).
+- En `malla.json` los créditos suman 344 porque `INFO298` e `INFO299` son alternativas (Memoria o Artículo). El avance las cuenta como un solo ramo (`alternativas` en `lib/planes.ts`).
+- En `malla.json`, `ELECT101` exige `ELECT100`, `ELECT111` exige `ELECT101`, etc. Esa cadena se dejó tal cual hasta confirmarla.
+- `malla-2027.json` agrega `plan` (metadatos), `area` por asignatura y `modalidades` en `INFO298`. `creditos` es `null`.
 
-## Reglas de negocio (en `MallaPageClient.tsx`)
+### `optativos.json`
 
-- **Desbloqueada**: todos los prerrequisitos están aprobados.
-- **Click o toque**: en un ramo desbloqueado lo marca como aprobado. En uno aprobado lo desmarca y desmarca en cascada todos sus dependientes, tanto de `aprobadas` como de `enCurso` (`desmarcarEnCascada`). En uno en curso lo quita de "en curso".
-- **Click derecho, o pulsación larga de 1,2 s en móvil**: alterna "en curso". No funciona sobre ramos aprobados.
-- **Naranja**: todos los prerrequisitos están aprobados o en curso, y al menos uno está en curso. Esos ramos no se pueden seleccionar.
-- **"Completar semestre"**: aprueba el semestre completo (y saca esos ramos de "en curso") o lo desaprueba en cascada. Solo se habilita cuando todos sus ramos están desbloqueados.
-- **Créditos en curso**: suma de `creditos` de los ramos en curso. Se muestra arriba en escritorio y flotando en móvil (≤700 px).
-- **Persistencia**: `aprobadas` y `enCurso` se guardan en `localStorage` bajo `malla-info-uach:progreso:plan-anterior` (`{version: 1, aprobadas, enCurso}`). Al cargar se normalizan contra la malla: se descartan códigos inexistentes y ramos sin sus prerrequisitos aprobados. Si lo guardado está corrupto, se ignora.
+```jsonc
+{
+  "ejemplo": true,                 // quitar cuando la lista sea la real
+  "grupos": {
+    "especializacion": { "nombre": "...", "singular": "...", "plural": "...",
+      "opciones": [ { "id": "vision-computador", "nombre": "...", "prerrequisitos": ["BAIN073"],
+                      "resumen": "...", "programa": { "url": "...", "fuente": "...", "fecha": "..." } } ] }
+  },
+  "cupos": { "anterior": { "ELECT100": "especializacion" }, "2027": { "...": "..." } }
+}
+```
+
+- Un **cupo** es un ramo de la malla (`ELECT100`) que se llena con una opción de su grupo. Cada opción se puede elegir en un solo cupo del grupo.
+- Los prerrequisitos de la opción elegida se suman a los del cupo (`mallaConElecciones`). Solo cuentan códigos que existen en la malla del plan.
+
+### `fichas.json`
+
+`{ "ejemplo": true, "fichas": { "INFO063": { "resumen", "contenidos": [], "programa": { "url", "fuente", "fecha" } } } }`. Sin `programa`, la ficha muestra "Programa no publicado".
+
+## Reglas de negocio
+
+- **Estados** (`estadoDe`): aprobada → en curso → disponible (todos los prerrequisitos aprobados) → espera (le falta un prerrequisito que está en curso) → bloqueada.
+- **Tocar un ramo** abre su ficha. Las acciones están en la ficha: "Marcar aprobado", "Lo estoy cursando" y "Quitar aprobado".
+- **Modo marcar** (interruptor en la barra): un toque aprueba o quita el ramo. Un ramo bloqueado abre la ficha para mostrar qué falta.
+- **Quitar un aprobado** quita en cascada todo lo que depende de él (aprobados y en curso) y muestra un aviso con "Deshacer".
+- **Aprobar semestre / Quitar aprobados**: aprueba el semestre completo cuando todos sus ramos están desbloqueados (de cada grupo de alternativas, solo uno). "Quitar aprobados" aparece solo en el último semestre completo y también quita en cascada.
+- **Optativos**: no se pueden cambiar si el cupo está aprobado. Si la opción elegida tiene requisitos pendientes y el cupo estaba en curso, deja de estarlo (con aviso y "Deshacer"). "Otro ramo" guarda un nombre escrito a mano (`"otro:Nombre"`).
+- **Hitos**: Bachillerato al final del semestre 4, Licenciatura al final del 8 y Título al final del 11 (plan anterior) o del 10 (2027). La barra cuenta ramos aprobados hasta ese semestre.
+- **Persistencia**: `localStorage`, una clave por plan: `malla-info-uach:progreso:plan-anterior` (la misma de la versión anterior, para no perder avances) y `malla-info-uach:progreso:plan-2027`. Formato `{version: 2, aprobadas, enCurso, elecciones}`; la versión 1 (sin `elecciones`) se sigue leyendo. El plan elegido va en `malla-info-uach:plan`. Al cargar, todo se normaliza: se descartan códigos inexistentes, elecciones inválidas y ramos sin sus prerrequisitos.
+
+## Diseño
+
+- Idea gráfica: **la malla es una línea de metro**. Cada semestre es un tramo, cada ramo una estación y cada grado una barra de hito. Detalle en `docs/PLAN_DISENO.md`.
+- **La forma dice el tipo**: círculo = ramo fijo, píldora = optativo. **El relleno dice el estado**. Nada de tachados.
+- Las áreas oficiales no se dibujan en el mapa; solo aparecen como texto en la ficha.
+- Tamaños: ≥ 1024 px mapa horizontal + panel lateral; 768–1023 px mapa horizontal + panel flotante; < 768 px línea vertical por semestres + hoja inferior + barra inferior "Ir al semestre…".
+- Colores: tokens en `app/globals.css` (`--linea`, `--linea-texto`, `--linea-fuerte`, `--tinte`, `--tinta`, `--hito`, `--bloqueado`, …). Texto sobre fondo claro con `--linea-texto` o más oscuro (≥ 4,5:1). `--linea` solo para gráficos.
 
 ## Problemas conocidos
 
-1. La pulsación larga en móvil es frágil: el timer es una variable local, no un `useRef`, y en Android puede chocar con `contextmenu`.
-2. `MallaGrid.tsx` sigue siendo monolítico (~480 líneas, estilos inline).
-3. No hay tests automatizados ni ESLint.
-4. `malla.json` tiene BOM y cuenta dos veces las modalidades de titulación.
+1. Optativos y fichas son de ejemplo. Faltan la oferta real de cada grupo y la fuente de los programas de asignatura.
+2. El plan 2027 no tiene créditos ni prerrequisitos publicados: todos sus ramos aparecen disponibles.
+3. No hay tests automatizados, ESLint ni script que valide los JSON.
+4. `malla.json` tiene BOM y la cadena artificial de `ELECT`.
 
 La lista completa y priorizada está en `docs/EVALUACION.md`.
 
 ## Convenciones
 
 - La UI, los comentarios y los commits están en español.
-- Los colores siguen una escala de verdes (`verdeScale` en `MallaGrid.tsx`). Estados: aprobada `#38b36b`, en curso `#ffe066`, prerrequisito en curso `#ffd8b0`, bloqueada `#f5f5f5` y disponible `#fff`.
-- El diseño móvil usa un corte en 700 px. Para detectar pantallas táctiles se usa `pointer: coarse` o `maxTouchPoints`.
+- Lógica pura en `lib/` y `components/malla/vista.ts`; los componentes solo pintan y llaman callbacks.
+- Estilos en `malla.module.css` con los tokens de `globals.css`; estados con atributos `data-*` (`data-estado`, `data-cupo`, `data-tramo`).
 
 ## Malla nueva (admisión 2027)
 
-La UACh publicó un plan nuevo para quienes ingresen desde 2027. Cambios principales: 10 semestres en vez de 11, 300 SCT en vez de 330, y ramos nuevos (Ciencia de Datos, Ciberseguridad Aplicada, PLN e IA Generativa, Computación de Alto Rendimiento, Diseño de Interacción). Detalle, tabla de equivalencias y propuesta de soporte multi-plan en `docs/MALLA_2027.md`.
+La UACh publicó un plan nuevo para quienes ingresen desde 2027: 10 semestres en vez de 11, 300 SCT en vez de 330, y ramos nuevos (Ciencia de Datos, Ciberseguridad Aplicada, PLN e IA Generativa, Computación de Alto Rendimiento, Diseño de Interacción). Detalle y equivalencias en `docs/MALLA_2027.md`.
 
 Fuentes oficiales:
 - https://www.uach.cl/dw/admision/plandeestudio.php?car=1708 (códigos y semestres del plan 2027)

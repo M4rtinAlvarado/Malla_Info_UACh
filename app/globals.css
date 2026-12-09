@@ -1,42 +1,97 @@
+/* Tokens del diseño "Recorrido en azul" (docs/PLAN_DISENO.md, sección 4). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --linea: #2f6fd0;
+  --linea-texto: #1d5bb8;
+  --linea-fuerte: #123f80;
+  --linea-suave: #a3c3ee;
+  --tinte: #e8f0fb;
+  --seleccion: #dcebf8;
+  --tinta: #12243d;
+  --tinta-media: #2b4263;
+  --tinta-suave: #4a5f7d;
+  --fondo: #f1f5fa;
+  --superficie: #ffffff;
+  --borde: #d3deec;
+  --borde-fuerte: #a6b9d3;
+  --rama: #cdd8e7;
+  --hito: #58595b;
+  --bloqueado: #6c80a0;
+
+  --radio: 8px;
+  --radio-panel: 12px;
+  --sombra: 0 8px 24px rgb(18 63 128 / 0.1);
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --z-pegajoso: 10;
+  --z-hoja-fondo: 40;
+  --z-hoja: 50;
+  --z-aviso: 60;
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html,
+html {
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-texto), Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulos), Arial, Helvetica, sans-serif;
+  text-wrap: balance;
 }
 
-a {
+button,
+input {
+  font: inherit;
   color: inherit;
-  text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+:focus-visible {
+  outline: 2px solid var(--linea-texto);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

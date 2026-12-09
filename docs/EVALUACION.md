@@ -43,7 +43,7 @@ Ejemplo: apruebas Programación y marcas POO como en curso. Si después desmarca
 
 **Corregido:** al aprobar el semestre, esos ramos salen de `enCurso`.
 
-### 4. Pulsación larga poco confiable (probable; verificar en Android)
+### 4. ✅ Pulsación larga poco confiable (resuelto con el rediseño: ya no hay pulsación larga ni click derecho)
 
 - `longPressTimer` (`MallaGrid.tsx:405`) es una variable local que se vuelve a crear en cada render. Si el componente se renderiza mientras el dedo sigue apoyado (por ejemplo, por el listener de `resize`), el timer se pierde y ya no se puede cancelar.
 - En Android Chrome, una pulsación larga también dispara `contextmenu` (≈500 ms), que ya alterna "en curso". Después, el timer de 1,2 s lo vuelve a alternar. Puede que el ramo termine sin cambio.
@@ -55,36 +55,53 @@ Ejemplo: apruebas Programación y marcas POO como en curso. Si después desmarca
 | # | Problema | Dónde |
 |---|---|---|
 | 5 | ✅ Corregido: los tipos viven en `lib/malla.ts`, sin `any` ni duplicados | `lib/malla.ts` |
-| 6 | Componente de 500 líneas: modal de ayuda, cabecera, columnas y tarjetas en un solo archivo | `MallaGrid.tsx` |
-| 7 | Estilos inline y tres bloques `<style>` que se inyectan en cada render. La clase `titulo-label-stack` no se usa | `MallaGrid.tsx:203, 254, 306` |
-| 8 | Código muerto: `AsignaturaCard.tsx` y `page.module.css` (del template) | |
+| 6 | ✅ Corregido: `MallaGrid` se reemplazó por componentes chicos en `components/malla/` | |
+| 7 | ✅ Corregido: estilos en `components/malla/malla.module.css` y tokens en `globals.css` | |
+| 8 | ✅ Corregido: se borraron `AsignaturaCard.tsx`, `MallaGrid.tsx` y `page.module.css` | |
 | 9 | `page.tsx` marcado `'use client'` sin necesidad, y la malla se descarga con `fetch` en runtime. Un `import` estático del JSON evitaría el estado de carga y permitiría prerender | `app/page.tsx:1` |
-| 10 | `lang="en"` en un sitio en español; `suppressHydrationWarning` oculta advertencias | `app/layout.tsx:26` |
-| 11 | El `globals.css` del template cambia a fondo oscuro con `prefers-color-scheme: dark`, pero la malla impone su propio fondo claro. Mezcla rara en modo oscuro | `app/globals.css` |
-| 12 | Accesibilidad: tarjetas `div` con `onClick` sin `role="button"`, `tabIndex` ni manejo de teclado. El estado solo se comunica con color y tachado | `MallaGrid.tsx:427` |
+| 10 | ✅ Corregido: `lang="es"` y sin `suppressHydrationWarning` | `app/layout.tsx` |
+| 11 | ✅ Corregido: `globals.css` nuevo, solo modo claro | `app/globals.css` |
+| 12 | ✅ Corregido: cada ramo es un `<button>` con `aria-label` completo; el estado se ve por relleno y borde (además del color) y se anuncia en una región `aria-live` | `components/malla/Estacion.tsx` |
 | 13 | `malla.json` tiene BOM UTF-8. No tiene `area` ni `descripcion`, aunque las interfaces los declaran | `public/data/malla.json` |
-| 14 | No hay relación O: `INFO298` e `INFO299` (alternativas de titulación) se modelan como dos ramos obligatorios y suman 344 SCT en vez de 330 | `public/data/malla.json` |
+| 14 | En parte: el avance cuenta `INFO298` e `INFO299` como un solo ramo (`alternativas` en `lib/planes.ts`). Los datos siguen sumando 344 SCT | `public/data/malla.json` |
 | 15 | README de create-next-app y `package.json` con `"name": "frontend"` | |
 | 16 | `npm run lint` no funciona (no hay ESLint), no hay tests ni CI | |
-| 17 | `ELECT101` exige `ELECT100`, y así en cadena: los optativos quedan encadenados de forma artificial | `public/data/malla.json` |
+| 17 | `ELECT101` exige `ELECT100`, y así en cadena: los optativos quedan encadenados de forma artificial. Se dejó así hasta confirmarlo | `public/data/malla.json` |
 
 ## Mejoras de producto (lo que más valor da)
 
-1. ✅ **Guardar el progreso** en `localStorage` (clave `malla-info-uach:progreso:plan-anterior`; al cargar se normaliza contra la malla). Falta un botón "Reiniciar progreso".
-2. **Progreso por hitos**: créditos aprobados sobre el total y barras de Bachillerato (120), Licenciatura (240) y Título (330 o 300).
+1. ✅ **Guardar el progreso** en `localStorage` (una clave por plan; al cargar se normaliza contra la malla). "Reiniciar" está en la barra superior, con "Deshacer".
+2. ✅ **Progreso por hitos**: barras de Bachillerato, Licenciatura y Título. Cuentan ramos, no créditos, porque el plan 2027 no los publica.
 3. **Compartir o exportar**: codificar los aprobados en la URL o en un JSON descargable, para respaldo y para mostrarle la malla a otra persona.
-4. **Resaltar la cadena de prerrequisitos** al pasar el mouse o tocar un ramo: qué necesita y qué desbloquea.
-5. **Ficha del ramo** (modal) con descripción, créditos, prerrequisitos y área. El campo `descripcion` ya está en las interfaces.
-6. **Soporte multi-plan** (plan anterior y admisión 2027). Ver `docs/MALLA_2027.md`.
+4. ✅ **Resaltar los prerrequisitos** al abrir un ramo: qué necesita y qué desbloquea.
+5. ✅ **Ficha del ramo** con descripción, contenidos, programa, prerrequisitos y área. Los textos son de ejemplo (`public/data/fichas.json`).
+6. ✅ **Soporte multi-plan** (plan anterior y admisión 2027). Ver `docs/MALLA_2027.md`.
+
+## Revisión de la página desplegada (8-dic-2026)
+
+Todas quedaron resueltas con el rediseño "Recorrido" ([`PLAN_DISENO.md`](PLAN_DISENO.md), sección 13).
+
+| # | Problema | Arreglo rápido |
+|---|---|---|
+| 18 | Los ramos aprobados en los semestres 7 a 9 casi no se distinguen: verde sobre columnas verdes cada vez más oscuras | Fondo neutro igual en todas las columnas |
+| 19 | Aprobado = tachado: lo que ya aprobaste se vuelve difícil de leer | Quitar el tachado; marcar con un ✓ o un borde |
+| 20 | Los ramos bloqueados (gris claro sobre blanco) no se leen | Texto gris oscuro con contraste ≥ 4,5:1 y borde punteado |
+| 21 | La leyenda solo existe dentro del modal de ayuda | Leyenda fija bajo la cabecera |
+| 22 | En móvil, el contador flotante de créditos tapa los encabezados de semestre | Moverlo a una barra inferior fija o a la cabecera |
+| 23 | En móvil dice "Desliza horizontalmente", pero la página se desplaza en vertical | Texto distinto según el diseño |
+| 24 | En móvil, el título ocupa media pantalla y no hay forma de saltar a un semestre | Título más chico y un índice de semestres |
+| 25 | Se cargan las fuentes Geist, pero la página usa Arial | Quitar Geist o aplicarla |
+| 26 | No hay progreso global ni hitos | Ver mejora de producto 2 |
 
 ## Plan para retomarlo
 
 ### Fase 0: dejarlo desplegable (≈1 h)
 - [x] Arreglar el error TS18048 (`creditosEnCurso = 0`).
 - [x] `npm run build` en verde.
-- [ ] Hacer push y confirmar el deploy en Vercel.
+- [x] Hacer push y confirmar el deploy en Vercel.
 - [ ] Quitar el BOM de `malla.json`.
-- [ ] `lang="es"`, README propio y nombre del paquete.
+- [x] `lang="es"`.
+- [ ] README propio y nombre del paquete.
 
 ### Fase 1: base sólida (≈1 tarde)
 - [x] Tipos `Asignatura`, `Semestre`, `Malla` y `Progreso` en `lib/malla.ts`, sin `any`. Falta `Plan` para el multi-plan.
@@ -97,11 +114,12 @@ Ejemplo: apruebas Programación y marcas POO como en curso. Si después desmarca
 - [ ] Un script `scripts/validar-malla.ts` que falle si un prerrequisito no existe, si hay códigos duplicados o ciclos, o si los créditos de un hito no cuadran. Correrlo en CI.
 
 ### Fase 2: limpieza de UI (≈1–2 tardes)
-- [ ] Dividir `MallaGrid` en `SemestreColumna`, `AsignaturaTile`, `AyudaModal` y `CreditosBadge`.
-- [ ] Pasar a CSS Modules (ya están disponibles) y sacar los `<style>` inline.
-- [ ] Pulsación larga con `useRef` y una sola vía de activación.
-- [ ] Accesibilidad: `button` o `role="button"`, teclado y `aria-pressed`.
-- [ ] Borrar el código muerto.
+- [x] Reemplazar `MallaGrid` por componentes en `components/malla/`.
+- [x] CSS Modules, sin `<style>` inline.
+- [x] Sin pulsación larga: todo pasa por la ficha o por el modo marcar.
+- [x] Accesibilidad: `button`, foco visible, `aria-live` y hoja inferior con foco atrapado.
+- [x] Borrar el código muerto.
 
 ### Fase 3: nueva dimensión (multi-plan)
-Ver `docs/MALLA_2027.md`.
+- [x] Selector de plan y progreso separado por plan. Ver `docs/MALLA_2027.md`.
+- [ ] Lista real de optativos y fuente de los programas de asignatura (hoy son de ejemplo).

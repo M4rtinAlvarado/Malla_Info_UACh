@@ -1,0 +1,156 @@
+{
+  "ejemplo": true,
+  "nota": "Opciones de EJEMPLO para probar el diseño. Reemplazar por la oferta real de cada grupo. Los prerrequisitos usan códigos que existen en los dos planes.",
+  "grupos": {
+    "especializacion": {
+      "nombre": "Optativos de especialización",
+      "singular": "optativo de especialización",
+      "plural": "optativos de especialización",
+      "opciones": [
+        {
+          "id": "robotica-movil",
+          "nombre": "Robótica Móvil",
+          "prerrequisitos": ["INFO085"],
+          "resumen": "Programar robots que se mueven solos: sensores, control y planificación de rutas."
+        },
+        {
+          "id": "computacion-grafica",
+          "nombre": "Computación Gráfica",
+          "prerrequisitos": ["BAIN073"],
+          "resumen": "Cómo se dibujan imágenes y escenas 3D en pantalla, desde las transformaciones hasta los shaders."
+        },
+        {
+          "id": "desarrollo-videojuegos",
+          "nombre": "Desarrollo de Videojuegos",
+          "prerrequisitos": ["INFO085"],
+          "resumen": "Diseñar y programar un videojuego en equipo con un motor de juegos."
+        },
+        {
+          "id": "vision-computador",
+          "nombre": "Visión por Computador",
+          "prerrequisitos": ["BAIN073"],
+          "resumen": "Extraer información de imágenes y video: filtros, detección de objetos y redes neuronales."
+        },
+        {
+          "id": "computacion-nube",
+          "nombre": "Computación en la Nube",
+          "prerrequisitos": ["INFO081"],
+          "resumen": "Desplegar y escalar aplicaciones en servicios de nube, con contenedores e infraestructura como código."
+        },
+        {
+          "id": "seguridad-web",
+          "nombre": "Seguridad de Aplicaciones Web",
+          "prerrequisitos": ["INFO081"],
+          "resumen": "Las vulnerabilidades más comunes de la web y cómo evitarlas al programar."
+        },
+        {
+          "id": "bioinformatica",
+          "nombre": "Bioinformática",
+          "prerrequisitos": ["INFO085"],
+          "resumen": "Algoritmos para analizar secuencias genéticas y datos biológicos."
+        }
+      ]
+    },
+    "profundizacion": {
+      "nombre": "Optativos de profundización",
+      "singular": "optativo de profundización",
+      "plural": "optativos de profundización",
+      "opciones": [
+        {
+          "id": "aprendizaje-profundo",
+          "nombre": "Aprendizaje Profundo",
+          "prerrequisitos": ["BAIN091", "BAIN073"],
+          "resumen": "Redes neuronales profundas: cómo se entrenan, cómo se evalúan y cuándo usarlas."
+        },
+        {
+          "id": "ingenieria-datos",
+          "nombre": "Ingeniería de Datos",
+          "prerrequisitos": ["BAIN091"],
+          "resumen": "Construir flujos que recolectan, limpian y guardan datos a gran escala."
+        },
+        {
+          "id": "sistemas-recomendacion",
+          "nombre": "Sistemas de Recomendación",
+          "prerrequisitos": ["BAIN091"],
+          "resumen": "Cómo sugieren contenido las plataformas y cómo medir si lo hacen bien."
+        },
+        {
+          "id": "computacion-cuantica",
+          "nombre": "Computación Cuántica",
+          "prerrequisitos": ["BAIN073"],
+          "resumen": "Qubits, compuertas cuánticas y los primeros algoritmos que aprovechan la superposición."
+        },
+        {
+          "id": "devops",
+          "nombre": "DevOps y Entrega Continua",
+          "prerrequisitos": ["INFO081"],
+          "resumen": "Automatizar pruebas, integración y despliegue para publicar software con frecuencia."
+        },
+        {
+          "id": "blockchain",
+          "nombre": "Blockchain y Contratos Inteligentes",
+          "prerrequisitos": ["INFO085"],
+          "resumen": "Cómo funcionan las cadenas de bloques y cómo se programan contratos sobre ellas."
+        }
+      ]
+    },
+    "formacionGeneral": {
+      "nombre": "Optativo de formación general",
+      "singular": "optativo de formación general",
+      "plural": "optativos de formación general",
+      "opciones": [
+        {
+          "id": "fotografia",
+          "nombre": "Taller de Fotografía",
+          "prerrequisitos": [],
+          "resumen": "Composición, luz y edición básica para contar historias con imágenes."
+        },
+        {
+          "id": "historia-chile",
+          "nombre": "Historia de Chile Contemporáneo",
+          "prerrequisitos": [],
+          "resumen": "Los procesos políticos y sociales que explican el Chile de hoy."
+        },
+        {
+          "id": "emprendimiento-social",
+          "nombre": "Emprendimiento e Innovación Social",
+          "prerrequisitos": [],
+          "resumen": "Detectar un problema de tu comunidad y diseñar una solución viable."
+        },
+        {
+          "id": "musica",
+          "nombre": "Introducción a la Música",
+          "prerrequisitos": [],
+          "resumen": "Escuchar, leer y crear música, sin necesidad de experiencia previa."
+        },
+        {
+          "id": "deporte-vida-sana",
+          "nombre": "Deporte y Vida Saludable",
+          "prerrequisitos": [],
+          "resumen": "Actividad física guiada y hábitos para el bienestar durante la carrera."
+        }
+      ]
+    }
+  },
+  "cupos": {
+    "anterior": {
+      "ELECT12": "formacionGeneral",
+      "ELECT100": "especializacion",
+      "ELECT101": "especializacion",
+      "ELECT111": "especializacion",
+      "ELECT112": "profundizacion",
+      "ELECT116": "profundizacion"
+    },
+    "2027": {
+      "ELECT12": "formacionGeneral",
+      "ELECT100": "especializacion",
+      "ELECT101": "especializacion",
+      "ELECT111": "especializacion",
+      "ELECT118": "especializacion",
+      "ELECT112": "profundizacion",
+      "ELECT116": "profundizacion",
+      "ELECT126": "profundizacion",
+      "ELECT145": "profundizacion"
+    }
+  }
+}

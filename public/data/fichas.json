@@ -1,0 +1,38 @@
+{
+  "ejemplo": true,
+  "nota": "Resúmenes de EJEMPLO para probar la ficha. Reemplazar por el contenido de los programas de asignatura. Agregar \"programa\": {\"url\", \"fuente\", \"fecha\"} cuando haya un enlace oficial.",
+  "fichas": {
+    "INFO063": {
+      "resumen": "Primeros pasos en programación: variables, condiciones, ciclos y funciones, resolviendo problemas pequeños en un lenguaje de alto nivel.",
+      "contenidos": ["Algoritmos", "Tipos de datos", "Control de flujo", "Funciones"]
+    },
+    "INFO018": {
+      "resumen": "Primeros pasos en programación: variables, condiciones, ciclos y funciones, resolviendo problemas pequeños en un lenguaje de alto nivel.",
+      "contenidos": ["Algoritmos", "Tipos de datos", "Control de flujo", "Funciones"]
+    },
+    "INFO081": {
+      "resumen": "Programas más grandes y ordenados: estructuras de datos básicas, archivos, recursión y buenas prácticas para leer y probar código.",
+      "contenidos": ["Arreglos y listas", "Recursión", "Archivos", "Pruebas"]
+    },
+    "INFO090": {
+      "resumen": "Diseñar programas con clases y objetos: encapsulamiento, herencia, polimorfismo e interfaces, con un proyecto en equipo.",
+      "contenidos": ["Clases y objetos", "Herencia", "Polimorfismo", "Diagramas de clases"]
+    },
+    "INFO094": {
+      "resumen": "Diseñar programas con clases y objetos: encapsulamiento, herencia, polimorfismo e interfaces, con un proyecto en equipo.",
+      "contenidos": ["Clases y objetos", "Herencia", "Polimorfismo", "Diagramas de clases"]
+    },
+    "INFO085": {
+      "resumen": "Cómo organizar los datos para que los programas sean eficientes: listas, pilas, colas, árboles, grafos y análisis de complejidad.",
+      "contenidos": ["Complejidad", "Pilas y colas", "Árboles", "Grafos"]
+    },
+    "BAIN073": {
+      "resumen": "Vectores, matrices, sistemas de ecuaciones y transformaciones lineales, con aplicaciones en ingeniería.",
+      "contenidos": ["Matrices", "Sistemas lineales", "Espacios vectoriales", "Valores propios"]
+    },
+    "BAIN091": {
+      "resumen": "Describir datos y razonar con incertidumbre: probabilidades, variables aleatorias, estimación y pruebas de hipótesis.",
+      "contenidos": ["Probabilidad", "Variables aleatorias", "Estimación", "Pruebas de hipótesis"]
+    }
+  }
+}
