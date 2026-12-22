@@ -147,5 +147,5 @@ La UACh publicó un plan nuevo para quienes ingresen desde 2027: 10 semestres en
 
 Fuentes oficiales:
 - https://www.uach.cl/dw/admision/plandeestudio.php?car=1708 (códigos y semestres del plan 2027)
-- https://ingenieria.uach.cl/wp-content/uploads/2026/08/Malla-Ingenieria-Civil-en-Informatica-Admision-2027.pdf (áreas y modalidades de titulación)
-- https://ingenieria.uach.cl/carreras/informatica/ (todavía muestra el plan anterior en el cuerpo de la página)
+- https://ingenieria.uach.cl/wp-content/uploads/2026/12/Malla-Ingenieria-Civil-en-Informatica.pdf (áreas y modalidades de titulación; modificado el 15/12/2026, reemplaza al PDF de agosto, que ya no existe)
+- https://ingenieria.uach.cl/carreras/informatica/ (muestra ese PDF como "Malla 2027" y una duración de 10 semestres; si el enlace al PDF vuelve a cambiar, buscarlo aquí)
