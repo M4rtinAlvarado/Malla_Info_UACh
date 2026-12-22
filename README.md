@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Malla Interactiva · Ingeniería Civil en Informática UACh
 
-## Getting Started
+La malla curricular como una línea de metro: dónde estás, qué ramos puedes tomar ahora, cuáles siguen bloqueados y cuánto te falta para cada grado.
 
-First, run the development server:
+**[Abrir la malla](https://malla-info-uach.vercel.app)**
+
+[![Malla interactiva con cuatro semestres aprobados y el quinto en curso](docs/captura.png)](https://malla-info-uach.vercel.app)
+
+> Proyecto hecho por estudiantes. No es un sitio oficial de la Universidad Austral de Chile: ante cualquier diferencia, vale la información de la Facultad.
+
+## Qué puedes hacer
+
+- **Marcar tu avance.** Cada ramo puede estar aprobado o en curso, y los demás se bloquean o desbloquean según sus prerrequisitos.
+- **Ver la ficha de un ramo.** Muestra qué requiere, qué desbloquea y sus créditos SCT.
+- **Elegir tus optativos.** Los requisitos del optativo elegido se suman a los de la malla.
+- **Seguir tus grados.** Cuenta los ramos que faltan para Bachillerato, Licenciatura y Título.
+- **Comparar planes.** Incluye el plan anterior, de 11 semestres, y el de admisión 2027, de 10.
+
+Funciona en computador, tablet y celular. No pide cuenta: tu avance se guarda solo en tu navegador, así que no pasa de un dispositivo a otro.
+
+## Estado de los datos
+
+| Datos | Estado |
+|---|---|
+| Plan anterior | Ramos, créditos y prerrequisitos cargados |
+| Plan 2027 | Borrador: faltan créditos y prerrequisitos, por lo que todos los ramos aparecen disponibles |
+| Optativos y descripciones de ramos | De ejemplo, hasta tener la oferta y los programas reales |
+
+El plan 2027 sale del [plan de estudios publicado por la UACh](https://www.uach.cl/dw/admision/plandeestudio.php?car=1708) y de la malla que la Facultad enlaza en la [página de la carrera](https://ingenieria.uach.cl/carreras/informatica/). La comparación entre ambos planes está en [`docs/MALLA_2027.md`](docs/MALLA_2027.md).
+
+## Ejecutar en tu computador
 
 ```bash
+git clone https://github.com/M4rtinAlvarado/Malla_Info_UACh.git
+cd Malla_Info_UACh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000). Para compilar la versión de producción, que también revisa los tipos, usa `npm run build`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cómo está hecho
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 15, React 19 y TypeScript, con CSS Modules y sin librería de componentes. No tiene backend: los datos son archivos JSON. Cada cambio en `main` se publica en Vercel.
 
-## Learn More
+| Carpeta | Contenido |
+|---|---|
+| `app/` | Página principal, estilos globales y acciones sobre el avance |
+| `components/malla/` | Mapa, estaciones, fichas y versión para celular |
+| `lib/` | Reglas de prerrequisitos, planes, optativos y guardado del avance |
+| `public/data/` | Mallas, optativos y fichas en JSON |
+| `docs/` | Evaluación del código, plan 2027 y plan de diseño |
 
-To learn more about Next.js, take a look at the following resources:
+## Corregir un dato
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Si un ramo, crédito o prerrequisito está mal, [abre un issue](https://github.com/M4rtinAlvarado/Malla_Info_UACh/issues/new) con el código del ramo y un enlace a la fuente. También puedes editar el archivo en `public/data/` y enviar un pull request.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El modelo de datos, las reglas de negocio y las convenciones están en [`CLAUDE.md`](CLAUDE.md); el público y los principios de diseño, en [`PRODUCT.md`](PRODUCT.md).
 
-## Deploy on Vercel
+## Autor
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Martín Alvarado](https://github.com/M4rtinAlvarado), estudiante de Ingeniería Civil en Informática en la UACh.
