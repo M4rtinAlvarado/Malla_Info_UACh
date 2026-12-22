@@ -1410,7 +1410,7 @@
   transform-origin: left;
 }
 
-.vHitoBarra span {
+.vHitoBarra > span {
   position: relative;
 }
 
