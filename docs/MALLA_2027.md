@@ -4,16 +4,24 @@
 
 | Dato | Fuente | ¿Verificado? |
 |---|---|---|
-| Códigos, nombres y semestre de las 64 asignaturas | [uach.cl, plan de estudio car=1708](https://www.uach.cl/dw/admision/plandeestudio.php?car=1708) (vigente al 08/12/2026) | ✅ cruzado por script con `public/data/malla-2027.json` |
-| Área de cada ramo (especialidad, general, vinculante, optativa) y modalidades de titulación | [PDF Malla Admisión 2027](https://ingenieria.uach.cl/wp-content/uploads/2026/08/Malla-Ingenieria-Civil-en-Informatica-Admision-2027.pdf) (Facultad de Ciencias de la Ingeniería, ago-2026) | ✅ leído de la imagen oficial |
+| Códigos, nombres y semestre de las 64 asignaturas | [uach.cl, plan de estudio car=1708](https://www.uach.cl/dw/admision/plandeestudio.php?car=1708) (vigente al 22/12/2026); nombres y semestres también en el PDF de la Facultad | ✅ cruzado por script con `public/data/malla-2027.json` |
+| Área de cada ramo (especialidad, general, vinculante, optativa) y modalidades de titulación | [PDF Malla Curricular](https://ingenieria.uach.cl/wp-content/uploads/2026/12/Malla-Ingenieria-Civil-en-Informatica.pdf) (Facultad de Ciencias de la Ingeniería, modificado el 15/12/2026) | ✅ cruzado por script (color de cada ramo) |
 | Hitos: Bachillerato 120 SCT (sem. 4), Licenciatura 240 SCT (sem. 8), Título 300 SCT (sem. 10) | uach.cl | ✅ |
-| **Créditos por asignatura** | No están publicados | ❌ pendiente |
-| **Prerrequisitos** | No están publicados | ❌ pendiente |
+| **Créditos por asignatura** | No están publicados (tampoco en el PDF de diciembre) | ❌ pendiente |
+| **Prerrequisitos** | No están publicados (tampoco en el PDF de diciembre) | ❌ pendiente |
 | Equivalencias entre planes | Elaboración propia por nombre y contenido | ⚠️ **no oficial** |
 
 El horario del 2.º semestre de 2026 todavía usa solo códigos del plan anterior. El plan nuevo parte con quienes ingresan en 2027, y la cohorte actual (incluida la malla del repo) sigue en su plan.
 
-> **Ojo:** en la fuente oficial, `BAIN071` aparece como "Ondas y Electromagnetismo". En el plan anterior ese código era "Comunicación Idioma Español". Puede ser un código reutilizado o un error de la página; conviene confirmarlo.
+> **Ojo:** en la fuente oficial, `BAIN071` aparece como "Ondas y Electromagnetismo". En el plan anterior ese código era "Comunicación Idioma Español". Puede ser un código reutilizado o un error de la página; conviene confirmarlo. El PDF de la Facultad no trae códigos, así que no lo aclara.
+
+### Revisión del 22/12/2026
+
+La Facultad reemplazó el PDF de agosto (su enlace da 404) por otro sin "Admisión 2027" en el título. Es el mismo plan: 10 semestres y los mismos 64 ramos, y la página de la carrera lo muestra como "Malla 2027". Diferencias encontradas:
+
+- **`INFO298` Proyecto de Título** está en el área vinculante; el JSON decía especialidad. Corregido.
+- **Modalidades de titulación:** el PDF nombra tres (Memoria tradicional, Artículo de Investigación y Proyecto Concursable Adjudicado); el JSON tenía dos. Corregido. La página de Admisión todavía nombra solo las dos primeras y las ubica en un "11º semestre" que este plan no tiene.
+- **`ELECT12`** aparece como "OFG 1" en Admisión y como "Optativo de formación general" en el PDF. Se mantiene el nombre del PDF.
 
 ## Resumen de cambios
 
@@ -25,7 +33,7 @@ El horario del 2.º semestre de 2026 todavía usa solo códigos del plan anterio
 | Optativos | 1 OFG, 3 de especialización y 2 de profundización | 1 OFG, **4** de especialización y **4** de profundización |
 | Inglés | 3 ramos (Comunicación, Instrumental, Funcional) | **1** (Inglés Elemental) |
 | Áreas | No hay | 4 áreas con color propio |
-| Modalidades de titulación | `INFO298` Artículo / `INFO299` Memoria | `INFO298` Proyecto de Título (Memoria o Artículo) |
+| Modalidades de titulación | `INFO298` Artículo / `INFO299` Memoria | `INFO298` Proyecto de Título (Memoria, Artículo o **Proyecto Concursable Adjudicado**) |
 
 ### Tendencias de fondo
 1. **La especialidad llega antes.** Arquitectura de Computadores pasa del semestre 5 al 2, Bases de Datos del 5 al 3, Sistemas Operativos del 6 al 4, Gestión Organizacional del 7 al 4 e Ingeniería de Software del 7 al 5.
